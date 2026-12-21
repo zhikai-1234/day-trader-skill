@@ -101,13 +101,16 @@ against its source on 2026-10-20 (version 2.4.0).
    - every other tool that places, changes, cancels or closes anything
      (`cancel_order_by_id`, `replace_order_by_id`, `close_position`,
      `update_account_config`): Needs approval.
-   - `place_option_order`, `place_crypto_order`, `close_all_positions`,
-     `cancel_all_orders`, `exercise_options_position`,
-     `do_not_exercise_options_position`: **Blocked** unless the user has a
-     reason and says so.
+   - `place_option_order`: **Blocked**, unless the user has turned on
+     `"allow_options"` for trader-options; then **Needs approval**, never
+     Always allow.
+   - `place_crypto_order`, `close_all_positions`, `cancel_all_orders`,
+     `exercise_options_position`, `do_not_exercise_options_position`:
+     **Blocked** unless the user has a reason and says so.
    - read-only tools (`get_account_info`, `get_all_positions`, `get_open_position`,
-     `get_orders`, `get_clock`, `get_stock_snapshot`, `get_stock_latest_quote`):
-     Always allow is fine.
+     `get_orders`, `get_clock`, `get_stock_snapshot`, `get_stock_latest_quote`,
+     and for options `get_option_chain`, `get_option_contracts`,
+     `get_option_latest_quote`): Always allow is fine.
 6. Check it: ask Claude for the Alpaca account info (read only) and confirm
    in the Alpaca dashboard that it is the paper account.
 
@@ -134,6 +137,20 @@ user's IBKR account for their review and approval, and that Claude never
 submits orders directly to the market. So with IBKR the final yes happens in
 IBKR as well. Set `"broker": "ibkr"` in `trader/config.json`. Set its tools
 that draft orders to Needs approval too.
+
+## Options: calls and puts
+
+An order whose symbol is an option contract (like `TSLA261021C00365000`,
+from /trader-options) goes to `place_option_order`, not `place_stock_order`;
+the ticket says which tool and prints its exact JSON (`position_intent`
+included). The same three gates apply. The ticket shows the contract in
+words, the total premium (qty x price x 100) and the max loss, which is all
+of it. There are no bracket legs on an option: the exit is the stock's stop
+or target (trader-alerts rings), or `flat_by`, with
+`ticket.py flatten --symbol TSLA261021C00365000` (a `sell_to_close`; add
+`--limit` at the bid when the spread is wide). `fill` and `result` count each
+contract as 100 shares in `trader/portfolio.json`. Options need the
+`options-data` toolset in `ALPACA_TOOLSETS` for the chain.
 
 ## Steps: the entry
 
@@ -197,7 +214,8 @@ buttons: Allow once, Deny. Allow once sends it to the paper account. The
 - Never places orders from a scheduled or background task: nobody is there to say yes.
 - Never asks for, reads, stores or repeats API keys or passwords.
 - Never switches `ALPACA_PAPER_TRADE` or `"paper"` to live. The user does that themselves.
-- Never calls `close_all_positions`, `cancel_all_orders`, option or crypto order tools on its own.
+- Never calls `close_all_positions`, `cancel_all_orders`, exercise or crypto order tools, and never
+  calls `place_option_order` unless `"allow_options"` is true and all three gates hold.
 - Never promises a fill price: a market order and a stop fill at whatever the market gives.
 
 ## Safety

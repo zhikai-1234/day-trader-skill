@@ -5,7 +5,8 @@ This tool never talks to a broker and never places anything. It does its
 work around the one moment that matters, your yes:
 
   show      renders each proposed order as a plain-English ticket plus the
-            exact JSON Claude will send to Alpaca's place_stock_order tool.
+            exact JSON Claude will send to Alpaca's place_stock_order tool
+            (place_option_order for a call or a put).
             A bracket order shows its stop-loss, take-profit and the max loss
             at the stop. An order is READY only if trader-risk passed THIS
             exact order today (matched by fingerprint) and nobody has decided
@@ -44,7 +45,7 @@ import sys
 ALPACA_FIELDS = ("symbol", "side", "qty", "notional", "type", "time_in_force", "limit_price",
                  "stop_price", "trail_price", "trail_percent", "extended_hours", "client_order_id",
                  "order_class", "take_profit_limit_price", "stop_loss_stop_price",
-                 "stop_loss_limit_price", "advanced_instructions")
+                 "stop_loss_limit_price", "advanced_instructions", "position_intent", "legs")
 STRING_FIELDS = ("qty", "notional", "limit_price", "stop_price", "trail_price", "trail_percent",
                  "take_profit_limit_price", "stop_loss_stop_price", "stop_loss_limit_price")
 TIF_WORDS = {"day": "good for today", "gtc": "good until canceled", "opg": "at the open",
@@ -55,8 +56,43 @@ DOUBT_WORDS = {"no", "not", "dont", "don't", "wait", "cancel", "stop", "but", "m
                "hold", "unless", "if"}
 
 
+MULTIPLIER = 100          # an option contract is 100 shares
+OCC = re.compile(r"^([A-Z]{1,6})(\d{2})(\d{2})(\d{2})([CP])(\d{8})$")
+INTENT_WORDS = {"buy_to_open": "to open", "sell_to_close": "to close", "buy_to_close": "to close",
+                "sell_to_open": "to open (writing)"}
+
+
 class TicketError(Exception):
     pass
+
+
+def is_option(sym):
+    return bool(OCC.match(str(sym or "").replace(" ", "").upper()))
+
+
+def mult(sym):
+    return MULTIPLIER if is_option(sym) else 1
+
+
+def tool_name(order):
+    """Alpaca's MCP server has one order tool per asset class."""
+    return "place_option_order" if is_option(order.get("symbol")) else "place_stock_order"
+
+
+def describe_option(sym):
+    """"TSLA261021C00365000" -> "TSLA Oct 21 2026 365 call"."""
+    m = OCC.match(str(sym or "").replace(" ", "").upper())
+    if not m:
+        return str(sym)
+    root, yy, mm, dd, cp, k = m.groups()
+    try:
+        d = datetime.date(2000 + int(yy), int(mm), int(dd))
+    except ValueError:
+        return str(sym)
+    strike = int(k) / 1000.0
+    return "%s %s %s %s" % (root, d.strftime("%b %d %Y").replace(" 0", " "),
+                            str(int(strike)) if strike == int(strike) else ("%g" % strike),
+                            "call" if cp == "C" else "put")
 
 
 # ---------------------------------------------------------------- time (New York, no tz files)
@@ -166,7 +202,7 @@ def _f(x):
 
 
 def tool_input(order):
-    """The exact arguments for place_stock_order: Alpaca's parameter names,
+    """The exact arguments for place_stock_order (or place_option_order): Alpaca's parameter names,
     numbers as strings (its signature types qty, notional and prices as str).
     "why" and "plan" are ours and are never sent."""
     out = {}
@@ -196,6 +232,13 @@ def max_loss(order):
     """(dollars, stop) lost if the stop fills exactly at the stop, or (None, stop)."""
     stop = _f(order.get("stop_loss_stop_price")) or _f((order.get("plan") or {}).get("stop"))
     q = _f(order.get("qty"))
+    if is_option(order.get("symbol")):
+        # buying a call or a put: the whole premium can be lost, whatever the stock does
+        if q and str(order.get("side", "")).lower() == "buy" and _f(order.get("limit_price")):
+            return round(q * _f(order["limit_price"]) * MULTIPLIER, 2), stop
+        if q and str(order.get("side", "")).lower() == "buy" and _f((order.get("plan") or {}).get("max_loss")):
+            return round(_f(order["plan"]["max_loss"]), 2), stop
+        return None, stop
     if not stop or not q:
         return None, stop
     plan = order.get("plan") or {}
@@ -217,6 +260,25 @@ def plain_parts(order):
     sym = order.get("symbol", "?")
     typ = str(order.get("type", "market"))
     tif = TIF_WORDS.get(str(order.get("time_in_force", "day")), order.get("time_in_force"))
+    if is_option(sym):
+        q = _str_num(order.get("qty"))
+        intent = INTENT_WORDS.get(str(order.get("position_intent") or ""), "")
+        what = "%s %s contract%s (%s)" % (q, describe_option(sym), "" if q == "1" else "s", sym)
+        if typ == "limit" and order.get("limit_price") is not None:
+            total = _f(order.get("qty")) * _f(order["limit_price"]) * MULTIPLIER
+            how = "limit %s a share, %s in all" % (_p(order["limit_price"]), _money(total))
+        else:
+            how = "%s order" % typ.replace("_", " ")
+        parts = ["%s %s%s, %s, %s" % (side, what, (" " + intent) if intent else "", how, tif)]
+        loss, stop = max_loss(order)
+        if loss is not None:
+            parts.append("max loss %s: the whole premium, if the option ends worthless" % _money(loss))
+        plan = order.get("plan") or {}
+        if side == "BUY" and plan.get("stop"):
+            parts.append("exit: sell it if %s hits %s (stop) or %s (target), or by %s; the broker holds no stop"
+                         % (plan.get("underlying") or sym, _p(plan["stop"]),
+                            _p(plan["target"]) if plan.get("target") else "none", plan.get("flat_by") or "the close"))
+        return parts
     if is_bracket(order):
         how = "limit %s" % _p(order["limit_price"]) if typ == "limit" and order.get("limit_price") else typ
         parts = ["%s %s %s, %s, %s" % (side, _str_num(order.get("qty")), sym, how, tif)]
@@ -265,6 +327,8 @@ def amount_numbers(order):
     loss, _ = max_loss(order)
     if loss is not None:
         nums.append(loss)
+    if is_option(order.get("symbol")) and _f(order.get("qty")) and _f(order.get("limit_price")):
+        nums.append(round(_f(order["qty"]) * _f(order["limit_price"]) * MULTIPLIER, 2))
     return nums
 
 
@@ -335,7 +399,7 @@ def status_of(order, risk, state, today):
     if rec:
         st = rec.get("status")
         if st == "approved":
-            return False, "APPROVED by you at %s, waiting for the place_stock_order call" % rec.get("at"), rv
+            return False, "APPROVED by you at %s, waiting for the %s call" % (rec.get("at"), tool_name(order)), rv
         return False, "DONE: %s at %s" % (st, rec.get("at")), rv
     return True, "READY: trader-risk PASS, waiting for your yes", rv
 
@@ -366,7 +430,7 @@ def render(order, idx, total, cfg, risk, state, today):
         lines.append("  Claude drafts this with the Interactive Brokers connector. IBKR sends it to your")
         lines.append("  IBKR account, and it only goes to the market after you approve it there.")
     else:
-        lines.append("  Claude will call place_stock_order with exactly:")
+        lines.append("  Claude will call %s with exactly:" % tool_name(order))
         for l in json.dumps(tool_input(order), indent=2).splitlines():
             lines.append("    " + l)
         if is_bracket(order):
@@ -384,7 +448,7 @@ def ticket_json(order, idx, cfg, risk, state, today):
     loss, stop = max_loss(order)
     return {"index": idx, "ready": ready, "status": label, "plain": plain(order),
             "fingerprint": fingerprint(order), "paper": bool(cfg.get("paper", True)),
-            "broker": cfg.get("broker", "alpaca"), "tool": "place_stock_order",
+            "broker": cfg.get("broker", "alpaca"), "tool": tool_name(order),
             "tool_input": tool_input(order), "why": order.get("why", ""),
             "bracket": is_bracket(order), "max_loss": loss, "stop": stop}
 
@@ -404,7 +468,7 @@ def apply_fill(portfolio_path, cfg, symbol, side, qty, price, date):
     qty, price = float(qty), float(price)
     if qty <= 0 or price <= 0:
         raise TicketError("a fill needs a positive qty and price")
-    cost = round(qty * price, 2)
+    cost = round(qty * price * mult(symbol), 2)
     pos = None
     for p in pf.setdefault("positions", []):
         if str(p.get("ticker", "")).upper() == symbol:
@@ -519,7 +583,7 @@ def cmd_approve(a):
     if str(cfg.get("broker", "alpaca")).lower() == "ibkr":
         print("Now draft it with the Interactive Brokers connector; approve it in your IBKR account.")
     else:
-        print("Now call place_stock_order with exactly:")
+        print("Now call %s with exactly:" % tool_name(order))
         print(json.dumps(tool_input(order), indent=2))
         print("Claude's card shows Allow once / Deny. Then: ticket.py result --index %d --status "
               "placed|denied|failed" % a.index)
@@ -601,11 +665,22 @@ def cmd_flatten(a):
             raise TicketError("nothing to flatten: no %s shares in %s. Check the broker (get_open_position "
                               "%s) and pass --qty if you do hold some" % (sym, a.portfolio, sym))
     plan = read_json(a.plan, "plan", required=False) or {}
-    flat_by = (plan.get("flat_by") if str(plan.get("symbol", "")).upper() == sym else None) \
+    opt = is_option(sym)
+    under = OCC.match(sym).group(1) if opt else sym
+    flat_by = (plan.get("flat_by") if str(plan.get("symbol", "")).upper() == under else None) \
         or cfg.get("flat_by") or "15:55"
+    if opt and abs(qty - round(qty)) > 1e-9:
+        raise TicketError("options close in whole contracts, got %s" % _str_num(qty))
     order = {"symbol": sym, "side": "sell", "qty": _str_num(qty), "type": "market", "time_in_force": "day",
              "why": "flat by %s New York: closes the %s day trade before the close (qty from %s)"
-             % (flat_by, sym, source)}
+             % (flat_by, describe_option(sym) if opt else sym, source)}
+    if a.limit is not None:
+        lp = _f(a.limit)
+        if lp is None or lp <= 0:
+            raise TicketError("--limit wants a price, like --limit 4.10")
+        order["type"], order["limit_price"] = "limit", _p(lp)
+    if opt:
+        order["position_intent"] = "sell_to_close"
     old = read_json(a.orders, "orders", required=False)
     replaced = len(old.get("orders", [])) if isinstance(old, dict) else 0
     doc = {"created_by": "trader-broker", "created_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "status": "proposed",
@@ -622,6 +697,11 @@ def cmd_flatten(a):
     print("  1. trader-risk: check.py. A sell that only closes what you hold is never blocked by the daily")
     print("     limits or the entry window.")
     print("  2. ticket.py show, then the user's yes for this one order.")
+    if opt:
+        print("  3. place_option_order with the ticket. An option has no bracket legs to cancel. A market sell")
+        print("     fills at the bid or worse: with a wide spread, --limit at the bid gives you a price floor,")
+        print("     but it may not fill, and an option left open into the close can lose everything.")
+        return 0
     print("  3. If the bracket's stop-loss and take-profit are still open, Alpaca holds these shares for them")
     print("     and rejects a new sell. Cancel them first: get_orders (status open, nested true), then")
     print("     cancel_order_by_id for each open leg (Needs approval). Then place_stock_order with the ticket.")
@@ -694,7 +774,8 @@ def main(argv=None):
     p.add_argument("--state", default="trader/state/broker.json")
     p = sub.add_parser("flatten", help="a sell ticket that closes a symbol's position by flat_by")
     p.add_argument("--symbol", required=True)
-    p.add_argument("--qty", help="shares you hold, from get_open_position (default: trader/portfolio.json)")
+    p.add_argument("--qty", help="shares (or contracts) you hold, from get_open_position (default: trader/portfolio.json)")
+    p.add_argument("--limit", help="a limit sell at this price instead of market (for options: the bid)")
     p.add_argument("--orders", default="trader/orders.json", help="where the ticket is written")
     p.add_argument("--portfolio", default="trader/portfolio.json")
     p.add_argument("--plan", default="trader/plan.json")

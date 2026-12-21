@@ -151,8 +151,8 @@ a separate config (`--config`) for a long-term split.
 ## What it never does
 
 It never places, approves or schedules an order, never raises a limit on its
-own, never shrinks a stop to fit more shares, and never sizes options,
-margin or short positions.
+own, never shrinks a stop to fit more shares, and never sizes margin or
+short positions. Options are sized by /trader-options, by the premium.
 
 ## Safety
 

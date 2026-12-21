@@ -62,7 +62,8 @@ batch that is fine order by order but breaks a limit together is caught.
 | check | blocks when |
 | --- | --- |
 | format | no symbol, side not buy or sell, both or neither of qty and notional, a notional order that is not market + day (Alpaca's rule), a limit order with no limit price; a bracket that is not whole shares, not `day` or `gtc`, or misses its stop-loss or take-profit |
-| asset | an option symbol while `allow_options` is false; crypto or anything that is not a US stock or ETF ticker |
+| asset | an option symbol while `allow_options` is false; an expired option; crypto or anything that is not a US stock or ETF ticker |
+| options | selling an option you do not hold (writing), a multi-leg order, a bracket on an option, part contracts, a `position_intent` that does not match the side; (entries) not a limit order, under `option_min_dte` days to expiry (default 1: no 0DTE), a spread over `option_max_spread_pct`, premium (qty x limit x 100) over `max_loss_per_trade_usd` |
 | short | a sell of more than you hold (`allow_short` false) |
 | blocked | (entries) the ticker is on the `blocked` list |
 | size | (entries) under `min_order_usd` or over `max_order_usd` |
@@ -153,6 +154,16 @@ it is after the 3:30 entry cutoff: it is an exit.
 - Every number comes from the config, the order, the portfolio, the prices or the broker log.
 - Free Yahoo prices are unofficial and can lag; the broker's price is the one that fills, and a
   stop can fill worse than its price in a fast market.
+
+## Options (buying calls and puts)
+
+With `"allow_options": true`, trader-options writes one `buy_to_open` limit
+order for a call or a put. trader-risk treats its premium (qty x limit x
+100) as the max loss, in full, for `max_loss_per_trade_usd` and the daily
+loss; the stock's stop and target in the order's plan give the reward:risk.
+The broker holds no stop for an option, so say that the exit is the stock's
+stop or target (trader-alerts) or `flat_by`. Selling to close what the user
+holds is an exit like any other and is never blocked by the day limits.
 
 ## What it never does
 

@@ -1,6 +1,6 @@
 # The Day Trader skill
 
-11 Claude skills for day trading: scan thousands of charts, track breaking news, time every entry and exit, and replay every outcome before you risk a dollar.
+12 Claude skills for day trading: scan thousands of charts, track breaking news, time every entry and exit, and replay every outcome before you risk a dollar.
 
 Free, MIT, no signup, no API key. The tools are plain Python that read free
 public data: Yahoo Finance charts, Nasdaq Trader's symbol lists, SEC EDGAR
@@ -57,7 +57,7 @@ The tools need Python 3.8 or newer. Nothing to pip install. The SEC tools
 email in `trader/config.json` (`"sec_user_agent": "Your Name you@example.com"`)
 or in the `SEC_USER_AGENT` environment variable.
 
-## The eleven
+## The twelve
 
 | command | job | what it does |
 | --- | --- | --- |
@@ -72,6 +72,7 @@ or in the `SEC_USER_AGENT` environment variable.
 | `/trader-alerts` | Price Alerts | Rings when a price, a stop or the opening bell hits. |
 | `/trader-analyst` | Earnings Analyst | Reads earnings reports and sums up what changed. |
 | `/trader-pelosi` | Pelosi Tracker | Reads Congress's stock-trade disclosures the minute they are filed. |
+| `/trader-options` | Options Picker | Trades a setup with a call or a put instead of shares, sized so the most you can lose is the premium. Off until you turn it on. |
 
 ## How to use it
 
@@ -120,6 +121,24 @@ An example, the trade in the reel: Tesla, Monday October 19 2026, real data.
 9. **`/trader-alerts`** rings on the stop, the target and at 3:55 PM to
    flatten whatever is still open.
 
+### With options instead of shares
+
+Same flow, one swap: after `/trader-exit`, `/trader-options` picks a call
+(or a put, on a bearish plan you give it) and sizes it by the premium,
+instead of `/trader-budget` sizing shares.
+
+```
+scanner -> news -> entry -> exit -> options (pick, size) -> risk -> broker
+```
+
+On the reel's TSLA plan, with a made-up chain: the TSLA Oct 21 365 call,
+ask 5.65, so one contract costs $565, and $565 is the most it can lose. The
+default $50 max loss per trade is far too small for that, so out of the box
+it says no. Buying calls and puts only: no selling options, no spreads.
+The broker holds no stop for an option; the exit follows the stock's stop
+and target (trader-alerts) and the flat-by time. Options are off until you
+set `"allow_options": true` yourself.
+
 ## The tools
 
 All standard-library Python. The data tools read public endpoints and are
@@ -141,6 +160,8 @@ python3 trader-alerts/alerts.py add --from-plan                        # stop, t
 python3 trader-alerts/alerts.py check                                  # rings what hit, once
 python3 trader-analyst/facts.py TSLA                                   # quarters, growth, EPS
 python3 trader-pelosi/ptr.py index --member pelosi                     # her PTRs this year
+python3 trader-options/options.py pick --write                         # a call for the plan, from the saved chain
+python3 trader-options/options.py size --write                         # contracts by premium -> trader/orders.json
 ```
 
 ```bash
@@ -163,8 +184,16 @@ yourself, and talk to a licensed professional if you need advice.
 an order, and only after `/trader-risk` passes that exact order and you type
 yes for it in the chat. Set your brokerage tool to "Needs approval" in Claude
 (Customize, Connectors, tool permissions), never "Always allow", so Claude's
-own "Allow once / Deny" card is a second check. No options, margin, short
+own "Allow once / Deny" card is a second check. No margin, short
 selling or leverage unless you turn them on.
+
+**Options can go to zero.** `/trader-options` only buys calls and puts, so
+the most a trade can lose is the premium, and it sizes by exactly that. That
+loss can happen in minutes: time decay and falling implied volatility eat an
+option's value even when the stock does not move. Options are off
+(`"allow_options": false`) until you turn them on, no same-day expiries by
+default, limit orders only. Free Alpaca option quotes are delayed and
+modified (the indicative feed): check the live quote before you say yes.
 
 **Paper first.** `"paper": true` is the default in `config.example.json`, and
 Alpaca's MCP server defaults to its paper account. Keys live in environment
@@ -210,6 +239,7 @@ trader-broker/      SKILL.md, ticket.py, claude_desktop_config.example.json
 trader-alerts/      SKILL.md, alerts.py, alerts.example.json
 trader-analyst/     SKILL.md, facts.py, metrics.example.json
 trader-pelosi/      SKILL.md, ptr.py
+trader-options/     SKILL.md, options.py
 tests/              unittest suite + offline fixtures
 ```
 

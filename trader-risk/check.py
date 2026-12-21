@@ -25,7 +25,10 @@ What blocks an order (every order):
                 a limit order without a limit price, unknown type; a bracket
                 that is not whole shares, not day / gtc, or misses a leg
   asset         options (OCC symbols) unless "allow_options": true; crypto
-                and anything that is not a stock or ETF
+                and anything that is not a stock or ETF; an expired option
+  options       selling an option you do not hold (writing), multi-leg
+                orders, a bracket on an option, part contracts, a
+                position_intent that does not match the side
   short         selling more than you hold, unless "allow_short": true
 
 What blocks an entry (on top):
@@ -54,6 +57,16 @@ What blocks an entry (on top):
   pdt           only with "pdt_guard": true: 3 day trades already in the last
                 5 business days (a 4th would trip the old pattern-day-trader rule)
 
+Buying a call or a put (with "allow_options": true). The premium is the
+max loss: qty x limit x 100 is held against max_loss_per_trade_usd and the
+daily loss, in full. On top of the entry rules above (size, cash, trades,
+window, pdt), an option entry is blocked when it is not a limit order, it
+expires in under option_min_dte days (default 1: no same-day expiry), the
+bid/ask in its plan is wider than option_max_spread_pct (default 10), or the
+stock plan in it has no stop (with "require_stop": true) or a reward:risk
+under min_reward_risk. The broker holds no stop for an option: the exit is
+the stock's stop or target (trader-alerts) or flat_by.
+
 Exit code 0 when every order passes, 1 when any order is blocked.
 The verdicts go to trader/state/risk.json with a fingerprint of each order,
 so trader-broker only shows an order as ready if THIS exact order passed today.
@@ -73,18 +86,21 @@ DEFAULTS = {
     "max_orders_per_day": 10, "min_reward_risk": 1.0, "require_stop": True,
     "no_entries_before": "09:45", "no_entries_after": "15:30", "flat_by": "15:55",
     "paper": True, "blocked": [], "allow_options": False, "allow_margin": False, "allow_short": False,
-    "pdt_guard": False,
+    "pdt_guard": False, "option_min_dte": 1, "option_max_spread_pct": 10,
 }
+MULTIPLIER = 100          # an option contract is 100 shares
+INTENTS = {"buy_to_open", "buy_to_close", "sell_to_open", "sell_to_close"}
 ALPACA_FIELDS = ("symbol", "side", "qty", "notional", "type", "time_in_force", "limit_price",
                  "stop_price", "trail_price", "trail_percent", "extended_hours", "client_order_id",
                  "order_class", "take_profit_limit_price", "stop_loss_stop_price",
-                 "stop_loss_limit_price", "advanced_instructions")
+                 "stop_loss_limit_price", "advanced_instructions", "position_intent", "legs")
 PRICE_FIELDS = ("qty", "notional", "limit_price", "stop_price", "take_profit_limit_price",
                 "stop_loss_stop_price", "stop_loss_limit_price")
 TYPES = {"market", "limit", "stop", "stop_limit", "trailing_stop"}
 TIFS = {"day", "gtc", "opg", "cls", "ioc", "fok"}
 OCC = re.compile(r"^[A-Z]{1,6}\d{6}[CP]\d{8}$")
 TICKER = re.compile(r"^[A-Z]{1,5}([.\-][A-Z]{1,2})?$")
+OCC_PARTS = re.compile(r"^([A-Z]{1,6})(\d{2})(\d{2})(\d{2})([CP])(\d{8})$")
 HHMM = re.compile(r"^([01]?\d|2[0-3]):([0-5]\d)$")
 CENT = 0.005
 FRESH_MINUTES = 15
@@ -295,6 +311,25 @@ def _p(x):
     return "%.2f" % float(x)
 
 
+def is_option(sym):
+    return bool(OCC.match(str(sym or "").replace(" ", "").upper()))
+
+
+def mult(sym):
+    """Dollars per unit of price: 100 for an option contract, 1 for a share."""
+    return MULTIPLIER if is_option(sym) else 1
+
+
+def occ_expiry(sym):
+    m = OCC_PARTS.match(str(sym or "").replace(" ", "").upper())
+    if not m:
+        return None
+    try:
+        return datetime.date(2000 + int(m.group(2)), int(m.group(3)), int(m.group(4)))
+    except ValueError:
+        return None
+
+
 def account(cfg, portfolio, prices):
     """Starting account: cash and position values. No portfolio = a fresh
     account funded with the budget."""
@@ -318,7 +353,7 @@ def account(cfg, portfolio, prices):
             n = sum(_f(l.get("shares")) or 0 for l in p.get("lots", []))
         shares[t] = shares.get(t, 0) + n
         if prices.get(t):
-            values[t] = shares[t] * prices[t]
+            values[t] = shares[t] * prices[t] * mult(t)
         else:
             basis = sum(_f(l.get("cost")) or 0 for l in p.get("lots", []))
             values[t] = basis
@@ -427,6 +462,9 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, today=None, now=
         oc = str(o.get("order_class") or "").strip().lower()
         legs = o.get("take_profit_limit_price") is not None or o.get("stop_loss_stop_price") is not None
         bracket = oc == "bracket" or (not oc and legs)
+        opt = is_option(sym)
+        m = MULTIPLIER if opt else 1
+        intent = str(o.get("position_intent") or "").strip().lower()
         value = None
 
         # format
@@ -468,23 +506,41 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, today=None, now=
             if o.get("take_profit_limit_price") is None or o.get("stop_loss_stop_price") is None:
                 reasons.append("format: a bracket order needs both take_profit_limit_price and "
                                "stop_loss_stop_price")
+        elif oc == "mleg" or o.get("legs") is not None:
+            reasons.append("format: multi-leg option orders (spreads) are off in this pack: one call or put at a time")
         elif oc or o.get("advanced_instructions"):
             warns.append("advanced order (%s): check every leg before you say yes"
                          % (oc or "advanced_instructions"))
 
         # asset
-        if sym and OCC.match(sym.replace(" ", "")):
+        if sym and opt:
             if not c.get("allow_options"):
                 reasons.append("asset: %s is an option contract; options are off "
                                "(\"allow_options\": false)" % sym)
-            else:
-                warns.append("option order: options can lose 100%% of what you pay")
+            elif side == "buy":
+                warns.append("option order: an option can lose 100% of what you pay")
+            if bracket:
+                reasons.append("format: a bracket (stop-loss / take-profit legs) is for stocks; Alpaca takes "
+                               "none on an option")
+            if notional is not None:
+                reasons.append("format: an option order needs a whole number of contracts, not a notional amount")
+            elif _f(qty) is not None and abs(_f(qty) - round(_f(qty))) > 1e-9:
+                reasons.append("format: options trade in whole contracts, got qty %r" % qty)
+            if tif not in ("day", "gtc"):
+                reasons.append("format: an option order needs time_in_force day or gtc, got %r" % tif)
+            if intent and intent not in INTENTS:
+                reasons.append("format: unknown position_intent %r" % intent)
+            exp = occ_expiry(sym)
+            if exp is None:
+                reasons.append("format: %s is not a valid option symbol (bad expiry date)" % sym)
+            elif exp < datetime.date.fromisoformat(today):
+                reasons.append("asset: %s expired on %s" % (sym, exp.isoformat()))
         elif sym and ("/" in sym or not TICKER.match(sym)):
             reasons.append("asset: %s does not look like a US stock or ETF ticker; "
                            "this pack trades stocks and ETFs only" % sym)
 
-        # the reference price: what one share costs to get in
-        plan_entry = _f(plan.get("entry"))
+        # the reference price: what one share (or one share's worth of a contract) costs to get in
+        plan_entry = _f(plan.get("option_entry") if opt else plan.get("entry"))
         live = fresh(sym)
         ref, ref_from = None, None
         if typ in ("limit", "stop_limit"):
@@ -509,7 +565,7 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, today=None, now=
             value = _f(notional)
         elif q:
             if ref:
-                value = q * ref
+                value = q * ref * m
 
         # entry or exit
         held = acct["shares"].get(sym, 0.0)
@@ -523,6 +579,14 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, today=None, now=
         elif side == "buy" and held < -1e-9 and q is not None:
             exiting = q <= -held + 1e-9
         kind = "exit" if exiting else "entry"
+        if opt and kind == "entry" and typ != "limit":
+            later.append("option: an option entry must be a limit order (spreads are wide; a market order can "
+                         "fill far from the quote)")
+        if opt and intent:
+            want = ("buy_to_open" if side == "buy" else "sell_to_open") if kind == "entry" else \
+                   ("sell_to_close" if side == "sell" else "buy_to_close")
+            if intent != want:
+                reasons.append("format: position_intent %s does not match a %s %s (want %s)" % (intent, side, kind, want))
         if kind == "entry" and value is None and q:
             later.append("price: no price for %s to size a %s-share order; add it to "
                          "trader/prices.json (trader-alerts: alerts.py quote %s --write)" % (sym, qty, sym))
@@ -556,7 +620,11 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, today=None, now=
                 later.append("position: %s would be %s, %.1f%% of the %s account, over your %s%% cap"
                              % (sym, money(pos_after), 100.0 * pos_after / total, money(total),
                                 _pct(c["max_position_pct"])))
-        if side == "sell" and sym and kind == "entry":
+        if side == "sell" and sym and kind == "entry" and opt:
+            reasons.append("options: selling %s you do not hold is writing an option, which this pack never does "
+                           "(only buying calls and puts). If you bought it, record the fill first (ticket.py fill)"
+                           % sym)
+        elif side == "sell" and sym and kind == "entry":
             if q is not None:
                 over = q > held + 1e-9
             elif value is not None:
@@ -569,7 +637,10 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, today=None, now=
 
         # day-trade checks: stop, loss, reward:risk, daily loss, trades, window, pdt
         max_loss = risk_ps = rr = stop = target = None
-        if kind == "entry" and side in ("buy", "sell"):
+        if kind == "entry" and side == "buy" and opt:
+            max_loss, rr = option_entry_checks(o, plan, c, sym, q, ref, value, today, later, warns, info)
+            stop, target = _f(plan.get("stop")), _f(plan.get("target"))
+        elif kind == "entry" and side in ("buy", "sell") and not opt:
             long = side == "buy"
             leg_stop, plan_stop = _f(o.get("stop_loss_stop_price")), _f(plan.get("stop"))
             stop = leg_stop if leg_stop else plan_stop
@@ -612,6 +683,7 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, today=None, now=
                     elif min_rr:
                         later.append("reward:risk: no target to measure it against (min_reward_risk %s)"
                                      % _num(min_rr))
+        if kind == "entry" and side in ("buy", "sell"):
             daily = _f(c.get("max_daily_loss_usd"))
             if daily and max_loss is not None:
                 used = loss_today + batch_loss
@@ -683,7 +755,8 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, today=None, now=
                     acct["shares"][sym] = held - value / ref
         results.append({
             "index": i, "symbol": sym, "side": side, "kind": kind,
-            "amount": money(_f(notional) or 0) if notional is not None else ("%s shares" % qty),
+            "amount": money(_f(notional) or 0) if notional is not None else
+                      ("%s contract%s" % (qty, "" if str(qty) == "1" else "s") if opt else "%s shares" % qty),
             "value_usd": round(value, 2) if value is not None else None,
             "entry_ref": round(ref, 2) if ref else None, "entry_ref_from": ref_from,
             "stop": stop, "target": target, "risk_per_share": risk_ps, "max_loss": max_loss,
@@ -703,6 +776,67 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, today=None, now=
         "today": {"orders_placed": count_today, "entries_placed": len(entries_today),
                   "loss_at_risk": round(loss_today, 2), "day_trades_5d": pdt_n if c.get("pdt_guard") else None},
     }
+
+
+def option_entry_checks(o, plan, c, sym, q, ref, value, today, later, warns, info):
+    """Buying a call or a put: the premium is the max loss. Returns (max_loss, stock reward:risk).
+    Appends entry-only reasons to later, and warnings and info."""
+    max_loss = round(value, 2) if value is not None else None
+    cap = _f(c.get("max_loss_per_trade_usd"))
+    if max_loss is not None and cap and max_loss > cap + CENT:
+        later.append("loss: %s contract%s x %s x 100 = %s of premium, all of which can be lost, over your %s max "
+                     "loss per trade" % (_num(q), "" if q == 1 else "s", _p(ref), money(max_loss), money(cap)))
+    exp = occ_expiry(sym)
+    if exp is not None:
+        dte = (exp - datetime.date.fromisoformat(today)).days
+        min_dte = int(c.get("option_min_dte") or 0)
+        if 0 <= dte < min_dte:
+            later.append("expiry: %s expires %s (%d day%s away), under your option_min_dte %d; same-day options "
+                         "can go to zero in minutes" % (sym, exp.isoformat(), dte, "" if dte == 1 else "s", min_dte))
+    bid, ask = _f(plan.get("bid")), _f(plan.get("ask"))
+    if bid is not None and ask and ask >= bid:
+        mid = (bid + ask) / 2.0
+        spread = 100.0 * (ask - bid) / mid if mid > 0 else None
+        mx = _f(c.get("option_max_spread_pct"))
+        if spread is not None and mx and spread > mx + 1e-9:
+            later.append("spread: bid %s / ask %s is a %.1f%% spread, over your option_max_spread_pct %s"
+                         % (_p(bid), _p(ask), spread, _num(mx)))
+        if ref and ref > ask * 1.10 + CENT:
+            warns.append("the limit %s is more than 10%% over the ask %s when the contract was picked"
+                         % (_p(ref), _p(ask)))
+    else:
+        warns.append("no bid/ask in the order's plan: the spread was not checked (use trader-options)")
+    entry, stop, target = _f(plan.get("entry")), _f(plan.get("stop")), _f(plan.get("target"))
+    kind = str(plan.get("option_type") or ("call" if sym[-9:-8] == "C" else "put")).lower()
+    rr = None
+    if not stop:
+        if c.get("require_stop", True):
+            later.append("stop: no exit plan. An option entry needs the stock's stop in its plan "
+                         "(\"require_stop\": true), from trader-options")
+    elif entry:
+        bad = (kind == "call" and stop >= entry - CENT) or (kind == "put" and stop <= entry + CENT)
+        if bad:
+            later.append("stop: the stock's stop %s must be %s its entry %s for a %s"
+                         % (_p(stop), "below" if kind == "call" else "above", _p(entry), kind))
+        else:
+            warns.append("the broker holds no stop for an option: the exit is the stock's stop %s or target %s "
+                         "(trader-alerts) or the flat-by time" % (_p(stop), _p(target) if target else "none"))
+            min_rr = _f(c.get("min_reward_risk"))
+            if target and ((kind == "call" and target > entry) or (kind == "put" and target < entry)):
+                rr = round(abs(target - entry) / abs(entry - stop), 2)
+                if min_rr and rr < min_rr - 1e-9:
+                    later.append("reward:risk: the stock plan's %.2f is under your minimum %s" % (rr, _num(min_rr)))
+            elif min_rr:
+                later.append("reward:risk: no target on the right side of the stock's entry (min_reward_risk %s)"
+                             % _num(min_rr))
+    if max_loss is not None:
+        info.append("%s: %s contract%s at %s = %s of premium; the max loss is all of it"
+                    % (sym, _num(q), "" if q == 1 else "s", _p(ref), money(max_loss)))
+    if entry and stop:
+        info.append("exit plan on the stock: entry %s, stop %s, target %s%s"
+                    % (_p(entry), _p(stop), _p(target) if target else "none",
+                       (", reward:risk %.2f" % rr) if rr is not None else ""))
+    return max_loss, rr
 
 
 def _pct(x):

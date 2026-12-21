@@ -1,0 +1,3968 @@
+{
+ "_note": "SYNTHETIC test data, not real quotes: Black-Scholes prices for TSLA at 364.18 on 2026-10-19 10:15 New York, IV about 55%, in the shape of Alpaca's get_option_chain and get_option_contracts answers.",
+ "next_page_token": null,
+ "option_contracts": [
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "340",
+   "symbol": "TSLA261019C00340000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "340",
+   "symbol": "TSLA261019P00340000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "345",
+   "symbol": "TSLA261019C00345000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "345",
+   "symbol": "TSLA261019P00345000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "350",
+   "symbol": "TSLA261019C00350000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "350",
+   "symbol": "TSLA261019P00350000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "355",
+   "symbol": "TSLA261019C00355000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "355",
+   "symbol": "TSLA261019P00355000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "360",
+   "symbol": "TSLA261019C00360000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "360",
+   "symbol": "TSLA261019P00360000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "365",
+   "symbol": "TSLA261019C00365000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "365",
+   "symbol": "TSLA261019P00365000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "370",
+   "symbol": "TSLA261019C00370000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "370",
+   "symbol": "TSLA261019P00370000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "375",
+   "symbol": "TSLA261019C00375000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "375",
+   "symbol": "TSLA261019P00375000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "380",
+   "symbol": "TSLA261019C00380000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "380",
+   "symbol": "TSLA261019P00380000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "385",
+   "symbol": "TSLA261019C00385000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "385",
+   "symbol": "TSLA261019P00385000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "390",
+   "symbol": "TSLA261019C00390000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-19",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "390",
+   "symbol": "TSLA261019P00390000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "340",
+   "symbol": "TSLA261021C00340000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "340",
+   "symbol": "TSLA261021P00340000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "345",
+   "symbol": "TSLA261021C00345000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "345",
+   "symbol": "TSLA261021P00345000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "350",
+   "symbol": "TSLA261021C00350000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "350",
+   "symbol": "TSLA261021P00350000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "355",
+   "symbol": "TSLA261021C00355000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "355",
+   "symbol": "TSLA261021P00355000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "360",
+   "symbol": "TSLA261021C00360000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "360",
+   "symbol": "TSLA261021P00360000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "365",
+   "symbol": "TSLA261021C00365000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "365",
+   "symbol": "TSLA261021P00365000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "370",
+   "symbol": "TSLA261021C00370000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "370",
+   "symbol": "TSLA261021P00370000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "375",
+   "symbol": "TSLA261021C00375000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "375",
+   "symbol": "TSLA261021P00375000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "380",
+   "symbol": "TSLA261021C00380000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "380",
+   "symbol": "TSLA261021P00380000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "385",
+   "symbol": "TSLA261021C00385000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "385",
+   "symbol": "TSLA261021P00385000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "390",
+   "symbol": "TSLA261021C00390000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-21",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "390",
+   "symbol": "TSLA261021P00390000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "340",
+   "symbol": "TSLA261023C00340000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "340",
+   "symbol": "TSLA261023P00340000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "345",
+   "symbol": "TSLA261023C00345000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "345",
+   "symbol": "TSLA261023P00345000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "350",
+   "symbol": "TSLA261023C00350000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "350",
+   "symbol": "TSLA261023P00350000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "355",
+   "symbol": "TSLA261023C00355000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "355",
+   "symbol": "TSLA261023P00355000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "360",
+   "symbol": "TSLA261023C00360000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "360",
+   "symbol": "TSLA261023P00360000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "365",
+   "symbol": "TSLA261023C00365000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "365",
+   "symbol": "TSLA261023P00365000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "370",
+   "symbol": "TSLA261023C00370000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "370",
+   "symbol": "TSLA261023P00370000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "375",
+   "symbol": "TSLA261023C00375000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "375",
+   "symbol": "TSLA261023P00375000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "380",
+   "symbol": "TSLA261023C00380000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "380",
+   "symbol": "TSLA261023P00380000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "385",
+   "symbol": "TSLA261023C00385000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "385",
+   "symbol": "TSLA261023P00385000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "390",
+   "symbol": "TSLA261023C00390000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-23",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "390",
+   "symbol": "TSLA261023P00390000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "340",
+   "symbol": "TSLA261030C00340000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "340",
+   "symbol": "TSLA261030P00340000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "345",
+   "symbol": "TSLA261030C00345000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "345",
+   "symbol": "TSLA261030P00345000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "350",
+   "symbol": "TSLA261030C00350000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "350",
+   "symbol": "TSLA261030P00350000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "355",
+   "symbol": "TSLA261030C00355000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "355",
+   "symbol": "TSLA261030P00355000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "360",
+   "symbol": "TSLA261030C00360000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "360",
+   "symbol": "TSLA261030P00360000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "365",
+   "symbol": "TSLA261030C00365000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "365",
+   "symbol": "TSLA261030P00365000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "370",
+   "symbol": "TSLA261030C00370000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "370",
+   "symbol": "TSLA261030P00370000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "375",
+   "symbol": "TSLA261030C00375000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "375",
+   "symbol": "TSLA261030P00375000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "380",
+   "symbol": "TSLA261030C00380000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "380",
+   "symbol": "TSLA261030P00380000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "385",
+   "symbol": "TSLA261030C00385000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "385",
+   "symbol": "TSLA261030P00385000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "390",
+   "symbol": "TSLA261030C00390000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-10-30",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "390",
+   "symbol": "TSLA261030P00390000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "340",
+   "symbol": "TSLA261120C00340000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "340",
+   "symbol": "TSLA261120P00340000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "345",
+   "symbol": "TSLA261120C00345000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "345",
+   "symbol": "TSLA261120P00345000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "350",
+   "symbol": "TSLA261120C00350000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "350",
+   "symbol": "TSLA261120P00350000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "355",
+   "symbol": "TSLA261120C00355000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "355",
+   "symbol": "TSLA261120P00355000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "360",
+   "symbol": "TSLA261120C00360000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "360",
+   "symbol": "TSLA261120P00360000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "365",
+   "symbol": "TSLA261120C00365000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "365",
+   "symbol": "TSLA261120P00365000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "370",
+   "symbol": "TSLA261120C00370000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "370",
+   "symbol": "TSLA261120P00370000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "375",
+   "symbol": "TSLA261120C00375000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "375",
+   "symbol": "TSLA261120P00375000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "380",
+   "symbol": "TSLA261120C00380000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "1500",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "380",
+   "symbol": "TSLA261120P00380000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "385",
+   "symbol": "TSLA261120C00385000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "385",
+   "symbol": "TSLA261120P00385000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "390",
+   "symbol": "TSLA261120C00390000",
+   "type": "call",
+   "underlying_symbol": "TSLA"
+  },
+  {
+   "expiration_date": "2026-11-20",
+   "open_interest": "40",
+   "open_interest_date": "2026-10-16",
+   "strike_price": "390",
+   "symbol": "TSLA261120P00390000",
+   "type": "put",
+   "underlying_symbol": "TSLA"
+  }
+ ],
+ "snapshots": {
+  "TSLA261019C00340000": {
+   "greeks": {
+    "delta": 1.0,
+    "gamma": 0.0,
+    "rho": 0.0,
+    "theta": -0.0001,
+    "vega": 0.0
+   },
+   "impliedVolatility": 0.5693,
+   "latestQuote": {
+    "ap": 24.5,
+    "as": 12,
+    "ax": "C",
+    "bp": 23.88,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 24.19,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019C00345000": {
+   "greeks": {
+    "delta": 0.9999,
+    "gamma": 0.0001,
+    "rho": 0.0,
+    "theta": -0.0052,
+    "vega": 0.0
+   },
+   "impliedVolatility": 0.5653,
+   "latestQuote": {
+    "ap": 19.44,
+    "as": 12,
+    "ax": "C",
+    "bp": 18.94,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 19.19,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019C00350000": {
+   "greeks": {
+    "delta": 0.9967,
+    "gamma": 0.0019,
+    "rho": 0.0,
+    "theta": -0.1078,
+    "vega": 0.001
+   },
+   "impliedVolatility": 0.5613,
+   "latestQuote": {
+    "ap": 14.39,
+    "as": 12,
+    "ax": "C",
+    "bp": 14.0,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 14.2,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019C00355000": {
+   "greeks": {
+    "delta": 0.9608,
+    "gamma": 0.016,
+    "rho": 0.0,
+    "theta": -0.9015,
+    "vega": 0.0081
+   },
+   "impliedVolatility": 0.5573,
+   "latestQuote": {
+    "ap": 9.41,
+    "as": 12,
+    "ax": "C",
+    "bp": 9.14,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 9.27,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019C00360000": {
+   "greeks": {
+    "delta": 0.79,
+    "gamma": 0.0547,
+    "rho": 0.0,
+    "theta": -3.0402,
+    "vega": 0.0275
+   },
+   "impliedVolatility": 0.5533,
+   "latestQuote": {
+    "ap": 4.9,
+    "as": 12,
+    "ax": "C",
+    "bp": 4.74,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 4.82,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019C00365000": {
+   "greeks": {
+    "delta": 0.4416,
+    "gamma": 0.0752,
+    "rho": 0.0,
+    "theta": -4.1426,
+    "vega": 0.0376
+   },
+   "impliedVolatility": 0.5507,
+   "latestQuote": {
+    "ap": 1.76,
+    "as": 12,
+    "ax": "C",
+    "bp": 1.68,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 1.72,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019C00370000": {
+   "greeks": {
+    "delta": 0.1394,
+    "gamma": 0.042,
+    "rho": 0.0,
+    "theta": -2.3463,
+    "vega": 0.0212
+   },
+   "impliedVolatility": 0.5547,
+   "latestQuote": {
+    "ap": 0.4,
+    "as": 12,
+    "ax": "C",
+    "bp": 0.35,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 0.37,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019C00375000": {
+   "greeks": {
+    "delta": 0.0231,
+    "gamma": 0.0103,
+    "rho": 0.0,
+    "theta": -0.5827,
+    "vega": 0.0052
+   },
+   "impliedVolatility": 0.5587,
+   "latestQuote": {
+    "ap": 0.07,
+    "as": 12,
+    "ax": "C",
+    "bp": 0.03,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 0.05,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019C00380000": {
+   "greeks": {
+    "delta": 0.002,
+    "gamma": 0.0012,
+    "rho": 0.0,
+    "theta": -0.0679,
+    "vega": 0.0006
+   },
+   "impliedVolatility": 0.5627,
+   "latestQuote": {
+    "ap": 0.03,
+    "as": 12,
+    "ax": "C",
+    "bp": 0.0,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 0.01,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019C00385000": {
+   "greeks": {
+    "delta": 0.0001,
+    "gamma": 0.0001,
+    "rho": 0.0,
+    "theta": -0.004,
+    "vega": 0.0
+   },
+   "impliedVolatility": 0.5667,
+   "latestQuote": {
+    "ap": 0.03,
+    "as": 12,
+    "ax": "C",
+    "bp": 0.0,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 0.01,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019C00390000": {
+   "greeks": {
+    "delta": 0.0,
+    "gamma": 0.0,
+    "rho": 0.0,
+    "theta": -0.0001,
+    "vega": 0.0
+   },
+   "impliedVolatility": 0.5707,
+   "latestQuote": {
+    "ap": 0.03,
+    "as": 12,
+    "ax": "C",
+    "bp": 0.0,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 0.01,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019P00340000": {
+   "greeks": {
+    "delta": -0.0,
+    "gamma": 0.0,
+    "rho": 0.0,
+    "theta": -0.0001,
+    "vega": 0.0
+   },
+   "impliedVolatility": 0.5693,
+   "latestQuote": {
+    "ap": 0.03,
+    "as": 12,
+    "ax": "C",
+    "bp": 0.0,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 0.01,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019P00345000": {
+   "greeks": {
+    "delta": -0.0001,
+    "gamma": 0.0001,
+    "rho": 0.0,
+    "theta": -0.0052,
+    "vega": 0.0
+   },
+   "impliedVolatility": 0.5653,
+   "latestQuote": {
+    "ap": 0.03,
+    "as": 12,
+    "ax": "C",
+    "bp": 0.0,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 0.01,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019P00350000": {
+   "greeks": {
+    "delta": -0.0033,
+    "gamma": 0.0019,
+    "rho": 0.0,
+    "theta": -0.1078,
+    "vega": 0.001
+   },
+   "impliedVolatility": 0.5613,
+   "latestQuote": {
+    "ap": 0.03,
+    "as": 12,
+    "ax": "C",
+    "bp": 0.0,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 0.01,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019P00355000": {
+   "greeks": {
+    "delta": -0.0392,
+    "gamma": 0.016,
+    "rho": 0.0,
+    "theta": -0.9015,
+    "vega": 0.0081
+   },
+   "impliedVolatility": 0.5573,
+   "latestQuote": {
+    "ap": 0.11,
+    "as": 12,
+    "ax": "C",
+    "bp": 0.06,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 0.08,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019P00360000": {
+   "greeks": {
+    "delta": -0.21,
+    "gamma": 0.0547,
+    "rho": 0.0,
+    "theta": -3.0402,
+    "vega": 0.0275
+   },
+   "impliedVolatility": 0.5533,
+   "latestQuote": {
+    "ap": 0.66,
+    "as": 12,
+    "ax": "C",
+    "bp": 0.6,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 0.63,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019P00365000": {
+   "greeks": {
+    "delta": -0.5584,
+    "gamma": 0.0752,
+    "rho": 0.0,
+    "theta": -4.1426,
+    "vega": 0.0376
+   },
+   "impliedVolatility": 0.5507,
+   "latestQuote": {
+    "ap": 2.58,
+    "as": 12,
+    "ax": "C",
+    "bp": 2.48,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 2.53,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019P00370000": {
+   "greeks": {
+    "delta": -0.8606,
+    "gamma": 0.042,
+    "rho": 0.0,
+    "theta": -2.3463,
+    "vega": 0.0212
+   },
+   "impliedVolatility": 0.5547,
+   "latestQuote": {
+    "ap": 6.28,
+    "as": 12,
+    "ax": "C",
+    "bp": 6.09,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 6.18,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019P00375000": {
+   "greeks": {
+    "delta": -0.9769,
+    "gamma": 0.0103,
+    "rho": 0.0,
+    "theta": -0.5827,
+    "vega": 0.0052
+   },
+   "impliedVolatility": 0.5587,
+   "latestQuote": {
+    "ap": 11.01,
+    "as": 12,
+    "ax": "C",
+    "bp": 10.71,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 10.86,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019P00380000": {
+   "greeks": {
+    "delta": -0.998,
+    "gamma": 0.0012,
+    "rho": 0.0,
+    "theta": -0.0679,
+    "vega": 0.0006
+   },
+   "impliedVolatility": 0.5627,
+   "latestQuote": {
+    "ap": 16.02,
+    "as": 12,
+    "ax": "C",
+    "bp": 15.6,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 15.81,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019P00385000": {
+   "greeks": {
+    "delta": -0.9999,
+    "gamma": 0.0001,
+    "rho": 0.0,
+    "theta": -0.004,
+    "vega": 0.0
+   },
+   "impliedVolatility": 0.5667,
+   "latestQuote": {
+    "ap": 21.08,
+    "as": 12,
+    "ax": "C",
+    "bp": 20.54,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 20.81,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261019P00390000": {
+   "greeks": {
+    "delta": -1.0,
+    "gamma": 0.0,
+    "rho": 0.0,
+    "theta": -0.0001,
+    "vega": 0.0
+   },
+   "impliedVolatility": 0.5707,
+   "latestQuote": {
+    "ap": 26.14,
+    "as": 12,
+    "ax": "C",
+    "bp": 25.48,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 25.81,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021C00340000": {
+   "greeks": {
+    "delta": 0.9512,
+    "gamma": 0.0066,
+    "rho": 0.0,
+    "theta": -0.3882,
+    "vega": 0.0273
+   },
+   "impliedVolatility": 0.5693,
+   "latestQuote": {
+    "ap": 24.89,
+    "as": 12,
+    "ax": "C",
+    "bp": 24.26,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 24.57,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021C00345000": {
+   "greeks": {
+    "delta": 0.9064,
+    "gamma": 0.011,
+    "rho": 0.0,
+    "theta": -0.6369,
+    "vega": 0.0451
+   },
+   "impliedVolatility": 0.5653,
+   "latestQuote": {
+    "ap": 20.19,
+    "as": 12,
+    "ax": "C",
+    "bp": 19.67,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 19.93,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021C00350000": {
+   "greeks": {
+    "delta": 0.8369,
+    "gamma": 0.0163,
+    "rho": 0.0,
+    "theta": -0.932,
+    "vega": 0.0664
+   },
+   "impliedVolatility": 0.5613,
+   "latestQuote": {
+    "ap": 15.79,
+    "as": 12,
+    "ax": "C",
+    "bp": 15.38,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 15.59,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021C00355000": {
+   "greeks": {
+    "delta": 0.7405,
+    "gamma": 0.0216,
+    "rho": 0.0,
+    "theta": -1.2173,
+    "vega": 0.0874
+   },
+   "impliedVolatility": 0.5573,
+   "latestQuote": {
+    "ap": 11.82,
+    "as": 12,
+    "ax": "C",
+    "bp": 11.5,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 11.66,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021C00360000": {
+   "greeks": {
+    "delta": 0.6208,
+    "gamma": 0.0255,
+    "rho": 0.0,
+    "theta": -1.419,
+    "vega": 0.1026
+   },
+   "impliedVolatility": 0.5533,
+   "latestQuote": {
+    "ap": 8.41,
+    "as": 12,
+    "ax": "C",
+    "bp": 8.17,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 8.29,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021C00365000": {
+   "greeks": {
+    "delta": 0.4883,
+    "gamma": 0.0269,
+    "rho": 0.0,
+    "theta": -1.4799,
+    "vega": 0.1075
+   },
+   "impliedVolatility": 0.5507,
+   "latestQuote": {
+    "ap": 5.65,
+    "as": 12,
+    "ax": "C",
+    "bp": 5.48,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 5.57,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021C00370000": {
+   "greeks": {
+    "delta": 0.3593,
+    "gamma": 0.025,
+    "rho": 0.0,
+    "theta": -1.3976,
+    "vega": 0.1008
+   },
+   "impliedVolatility": 0.5547,
+   "latestQuote": {
+    "ap": 3.64,
+    "as": 12,
+    "ax": "C",
+    "bp": 3.51,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 3.57,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021C00375000": {
+   "greeks": {
+    "delta": 0.2476,
+    "gamma": 0.021,
+    "rho": 0.0,
+    "theta": -1.1904,
+    "vega": 0.0852
+   },
+   "impliedVolatility": 0.5587,
+   "latestQuote": {
+    "ap": 2.22,
+    "as": 12,
+    "ax": "C",
+    "bp": 2.13,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 2.17,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021C00380000": {
+   "greeks": {
+    "delta": 0.1599,
+    "gamma": 0.016,
+    "rho": 0.0,
+    "theta": -0.9222,
+    "vega": 0.0656
+   },
+   "impliedVolatility": 0.5627,
+   "latestQuote": {
+    "ap": 1.29,
+    "as": 12,
+    "ax": "C",
+    "bp": 1.22,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 1.25,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021C00385000": {
+   "greeks": {
+    "delta": 0.0969,
+    "gamma": 0.0112,
+    "rho": 0.0,
+    "theta": -0.6551,
+    "vega": 0.0462
+   },
+   "impliedVolatility": 0.5667,
+   "latestQuote": {
+    "ap": 0.71,
+    "as": 12,
+    "ax": "C",
+    "bp": 0.66,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 0.68,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021C00390000": {
+   "greeks": {
+    "delta": 0.0553,
+    "gamma": 0.0073,
+    "rho": 0.0,
+    "theta": -0.4298,
+    "vega": 0.0301
+   },
+   "impliedVolatility": 0.5707,
+   "latestQuote": {
+    "ap": 0.38,
+    "as": 12,
+    "ax": "C",
+    "bp": 0.33,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 0.36,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021P00340000": {
+   "greeks": {
+    "delta": -0.0488,
+    "gamma": 0.0066,
+    "rho": 0.0,
+    "theta": -0.3882,
+    "vega": 0.0273
+   },
+   "impliedVolatility": 0.5693,
+   "latestQuote": {
+    "ap": 0.34,
+    "as": 12,
+    "ax": "C",
+    "bp": 0.29,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 0.32,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021P00345000": {
+   "greeks": {
+    "delta": -0.0936,
+    "gamma": 0.011,
+    "rho": 0.0,
+    "theta": -0.6369,
+    "vega": 0.0451
+   },
+   "impliedVolatility": 0.5653,
+   "latestQuote": {
+    "ap": 0.71,
+    "as": 12,
+    "ax": "C",
+    "bp": 0.65,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 0.68,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021P00350000": {
+   "greeks": {
+    "delta": -0.1631,
+    "gamma": 0.0163,
+    "rho": 0.0,
+    "theta": -0.932,
+    "vega": 0.0664
+   },
+   "impliedVolatility": 0.5613,
+   "latestQuote": {
+    "ap": 1.37,
+    "as": 12,
+    "ax": "C",
+    "bp": 1.29,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 1.33,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021P00355000": {
+   "greeks": {
+    "delta": -0.2595,
+    "gamma": 0.0216,
+    "rho": 0.0,
+    "theta": -1.2173,
+    "vega": 0.0874
+   },
+   "impliedVolatility": 0.5573,
+   "latestQuote": {
+    "ap": 2.45,
+    "as": 12,
+    "ax": "C",
+    "bp": 2.36,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 2.4,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021P00360000": {
+   "greeks": {
+    "delta": -0.3792,
+    "gamma": 0.0255,
+    "rho": 0.0,
+    "theta": -1.419,
+    "vega": 0.1026
+   },
+   "impliedVolatility": 0.5533,
+   "latestQuote": {
+    "ap": 4.1,
+    "as": 12,
+    "ax": "C",
+    "bp": 3.96,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 4.03,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021P00365000": {
+   "greeks": {
+    "delta": -0.5117,
+    "gamma": 0.0269,
+    "rho": 0.0,
+    "theta": -1.4799,
+    "vega": 0.1075
+   },
+   "impliedVolatility": 0.5507,
+   "latestQuote": {
+    "ap": 6.4,
+    "as": 12,
+    "ax": "C",
+    "bp": 6.21,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 6.31,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021P00370000": {
+   "greeks": {
+    "delta": -0.6407,
+    "gamma": 0.025,
+    "rho": 0.0,
+    "theta": -1.3976,
+    "vega": 0.1008
+   },
+   "impliedVolatility": 0.5547,
+   "latestQuote": {
+    "ap": 9.44,
+    "as": 12,
+    "ax": "C",
+    "bp": 9.18,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 9.31,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021P00375000": {
+   "greeks": {
+    "delta": -0.7524,
+    "gamma": 0.021,
+    "rho": 0.0,
+    "theta": -1.1904,
+    "vega": 0.0852
+   },
+   "impliedVolatility": 0.5587,
+   "latestQuote": {
+    "ap": 13.09,
+    "as": 12,
+    "ax": "C",
+    "bp": 12.74,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 12.91,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021P00380000": {
+   "greeks": {
+    "delta": -0.8401,
+    "gamma": 0.016,
+    "rho": 0.0,
+    "theta": -0.9222,
+    "vega": 0.0656
+   },
+   "impliedVolatility": 0.5627,
+   "latestQuote": {
+    "ap": 17.21,
+    "as": 12,
+    "ax": "C",
+    "bp": 16.77,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 16.99,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021P00385000": {
+   "greeks": {
+    "delta": -0.9031,
+    "gamma": 0.0112,
+    "rho": 0.0,
+    "theta": -0.6551,
+    "vega": 0.0462
+   },
+   "impliedVolatility": 0.5667,
+   "latestQuote": {
+    "ap": 21.7,
+    "as": 12,
+    "ax": "C",
+    "bp": 21.14,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 21.42,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261021P00390000": {
+   "greeks": {
+    "delta": -0.9447,
+    "gamma": 0.0073,
+    "rho": 0.0,
+    "theta": -0.4298,
+    "vega": 0.0301
+   },
+   "impliedVolatility": 0.5707,
+   "latestQuote": {
+    "ap": 26.42,
+    "as": 12,
+    "ax": "C",
+    "bp": 25.76,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 26.09,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023C00340000": {
+   "greeks": {
+    "delta": 0.8829,
+    "gamma": 0.0091,
+    "rho": 0.0,
+    "theta": -0.5333,
+    "vega": 0.0749
+   },
+   "impliedVolatility": 0.5693,
+   "latestQuote": {
+    "ap": 25.93,
+    "as": 12,
+    "ax": "C",
+    "bp": 25.28,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 25.6,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023C00345000": {
+   "greeks": {
+    "delta": 0.8292,
+    "gamma": 0.0118,
+    "rho": 0.0,
+    "theta": -0.6837,
+    "vega": 0.0967
+   },
+   "impliedVolatility": 0.5653,
+   "latestQuote": {
+    "ap": 21.63,
+    "as": 12,
+    "ax": "C",
+    "bp": 21.08,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 21.35,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023C00350000": {
+   "greeks": {
+    "delta": 0.762,
+    "gamma": 0.0145,
+    "rho": 0.0,
+    "theta": -0.8279,
+    "vega": 0.118
+   },
+   "impliedVolatility": 0.5613,
+   "latestQuote": {
+    "ap": 17.64,
+    "as": 12,
+    "ax": "C",
+    "bp": 17.19,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 17.42,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023C00355000": {
+   "greeks": {
+    "delta": 0.6823,
+    "gamma": 0.0168,
+    "rho": 0.0,
+    "theta": -0.9469,
+    "vega": 0.1359
+   },
+   "impliedVolatility": 0.5573,
+   "latestQuote": {
+    "ap": 14.04,
+    "as": 12,
+    "ax": "C",
+    "bp": 13.66,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 13.85,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023C00360000": {
+   "greeks": {
+    "delta": 0.5932,
+    "gamma": 0.0184,
+    "rho": 0.0,
+    "theta": -1.0231,
+    "vega": 0.1479
+   },
+   "impliedVolatility": 0.5533,
+   "latestQuote": {
+    "ap": 10.86,
+    "as": 12,
+    "ax": "C",
+    "bp": 10.56,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 10.71,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023C00365000": {
+   "greeks": {
+    "delta": 0.499,
+    "gamma": 0.019,
+    "rho": 0.0,
+    "theta": -1.0469,
+    "vega": 0.1521
+   },
+   "impliedVolatility": 0.5507,
+   "latestQuote": {
+    "ap": 8.17,
+    "as": 12,
+    "ax": "C",
+    "bp": 7.94,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 8.06,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023C00370000": {
+   "greeks": {
+    "delta": 0.4065,
+    "gamma": 0.0183,
+    "rho": 0.0,
+    "theta": -1.0254,
+    "vega": 0.1479
+   },
+   "impliedVolatility": 0.5547,
+   "latestQuote": {
+    "ap": 6.06,
+    "as": 12,
+    "ax": "C",
+    "bp": 5.88,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 5.97,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023C00375000": {
+   "greeks": {
+    "delta": 0.3214,
+    "gamma": 0.0168,
+    "rho": 0.0,
+    "theta": -0.9538,
+    "vega": 0.1366
+   },
+   "impliedVolatility": 0.5587,
+   "latestQuote": {
+    "ap": 4.39,
+    "as": 12,
+    "ax": "C",
+    "bp": 4.25,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 4.32,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023C00380000": {
+   "greeks": {
+    "delta": 0.2467,
+    "gamma": 0.0147,
+    "rho": 0.0,
+    "theta": -0.846,
+    "vega": 0.1203
+   },
+   "impliedVolatility": 0.5627,
+   "latestQuote": {
+    "ap": 3.11,
+    "as": 12,
+    "ax": "C",
+    "bp": 3.0,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 3.05,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023C00385000": {
+   "greeks": {
+    "delta": 0.184,
+    "gamma": 0.0123,
+    "rho": 0.0,
+    "theta": -0.7184,
+    "vega": 0.1014
+   },
+   "impliedVolatility": 0.5667,
+   "latestQuote": {
+    "ap": 2.16,
+    "as": 12,
+    "ax": "C",
+    "bp": 2.07,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 2.11,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023C00390000": {
+   "greeks": {
+    "delta": 0.1336,
+    "gamma": 0.0099,
+    "rho": 0.0,
+    "theta": -0.5863,
+    "vega": 0.0822
+   },
+   "impliedVolatility": 0.5707,
+   "latestQuote": {
+    "ap": 1.47,
+    "as": 12,
+    "ax": "C",
+    "bp": 1.39,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 1.43,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023P00340000": {
+   "greeks": {
+    "delta": -0.1171,
+    "gamma": 0.0091,
+    "rho": 0.0,
+    "theta": -0.5333,
+    "vega": 0.0749
+   },
+   "impliedVolatility": 0.5693,
+   "latestQuote": {
+    "ap": 1.31,
+    "as": 12,
+    "ax": "C",
+    "bp": 1.24,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 1.28,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023P00345000": {
+   "greeks": {
+    "delta": -0.1708,
+    "gamma": 0.0118,
+    "rho": 0.0,
+    "theta": -0.6837,
+    "vega": 0.0967
+   },
+   "impliedVolatility": 0.5653,
+   "latestQuote": {
+    "ap": 2.07,
+    "as": 12,
+    "ax": "C",
+    "bp": 1.98,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 2.02,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023P00350000": {
+   "greeks": {
+    "delta": -0.238,
+    "gamma": 0.0145,
+    "rho": 0.0,
+    "theta": -0.8279,
+    "vega": 0.118
+   },
+   "impliedVolatility": 0.5613,
+   "latestQuote": {
+    "ap": 3.14,
+    "as": 12,
+    "ax": "C",
+    "bp": 3.02,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 3.08,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023P00355000": {
+   "greeks": {
+    "delta": -0.3177,
+    "gamma": 0.0168,
+    "rho": 0.0,
+    "theta": -0.9469,
+    "vega": 0.1359
+   },
+   "impliedVolatility": 0.5573,
+   "latestQuote": {
+    "ap": 4.59,
+    "as": 12,
+    "ax": "C",
+    "bp": 4.44,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 4.51,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023P00360000": {
+   "greeks": {
+    "delta": -0.4068,
+    "gamma": 0.0184,
+    "rho": 0.0,
+    "theta": -1.0231,
+    "vega": 0.1479
+   },
+   "impliedVolatility": 0.5533,
+   "latestQuote": {
+    "ap": 6.47,
+    "as": 12,
+    "ax": "C",
+    "bp": 6.28,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 6.37,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023P00365000": {
+   "greeks": {
+    "delta": -0.501,
+    "gamma": 0.019,
+    "rho": 0.0,
+    "theta": -1.0469,
+    "vega": 0.1521
+   },
+   "impliedVolatility": 0.5507,
+   "latestQuote": {
+    "ap": 8.84,
+    "as": 12,
+    "ax": "C",
+    "bp": 8.59,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 8.72,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023P00370000": {
+   "greeks": {
+    "delta": -0.5935,
+    "gamma": 0.0183,
+    "rho": 0.0,
+    "theta": -1.0254,
+    "vega": 0.1479
+   },
+   "impliedVolatility": 0.5547,
+   "latestQuote": {
+    "ap": 11.79,
+    "as": 12,
+    "ax": "C",
+    "bp": 11.47,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 11.63,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023P00375000": {
+   "greeks": {
+    "delta": -0.6786,
+    "gamma": 0.0168,
+    "rho": 0.0,
+    "theta": -0.9538,
+    "vega": 0.1366
+   },
+   "impliedVolatility": 0.5587,
+   "latestQuote": {
+    "ap": 15.17,
+    "as": 12,
+    "ax": "C",
+    "bp": 14.77,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 14.97,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023P00380000": {
+   "greeks": {
+    "delta": -0.7533,
+    "gamma": 0.0147,
+    "rho": 0.0,
+    "theta": -0.846,
+    "vega": 0.1203
+   },
+   "impliedVolatility": 0.5627,
+   "latestQuote": {
+    "ap": 18.95,
+    "as": 12,
+    "ax": "C",
+    "bp": 18.46,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 18.71,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023P00385000": {
+   "greeks": {
+    "delta": -0.816,
+    "gamma": 0.0123,
+    "rho": 0.0,
+    "theta": -0.7184,
+    "vega": 0.1014
+   },
+   "impliedVolatility": 0.5667,
+   "latestQuote": {
+    "ap": 23.05,
+    "as": 12,
+    "ax": "C",
+    "bp": 22.47,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 22.76,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261023P00390000": {
+   "greeks": {
+    "delta": -0.8664,
+    "gamma": 0.0099,
+    "rho": 0.0,
+    "theta": -0.5863,
+    "vega": 0.0822
+   },
+   "impliedVolatility": 0.5707,
+   "latestQuote": {
+    "ap": 27.42,
+    "as": 12,
+    "ax": "C",
+    "bp": 26.73,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 27.08,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030C00340000": {
+   "greeks": {
+    "delta": 0.7754,
+    "gamma": 0.0083,
+    "rho": 0.0,
+    "theta": -0.4902,
+    "vega": 0.1894
+   },
+   "impliedVolatility": 0.5693,
+   "latestQuote": {
+    "ap": 29.87,
+    "as": 12,
+    "ax": "C",
+    "bp": 29.12,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 29.49,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030C00345000": {
+   "greeks": {
+    "delta": 0.7299,
+    "gamma": 0.0093,
+    "rho": 0.0,
+    "theta": -0.5372,
+    "vega": 0.2091
+   },
+   "impliedVolatility": 0.5653,
+   "latestQuote": {
+    "ap": 26.14,
+    "as": 12,
+    "ax": "C",
+    "bp": 25.48,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 25.81,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030C00350000": {
+   "greeks": {
+    "delta": 0.6803,
+    "gamma": 0.0101,
+    "rho": 0.0,
+    "theta": -0.5766,
+    "vega": 0.226
+   },
+   "impliedVolatility": 0.5613,
+   "latestQuote": {
+    "ap": 22.66,
+    "as": 12,
+    "ax": "C",
+    "bp": 22.09,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 22.37,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030C00355000": {
+   "greeks": {
+    "delta": 0.6273,
+    "gamma": 0.0107,
+    "rho": 0.0,
+    "theta": -0.6062,
+    "vega": 0.2393
+   },
+   "impliedVolatility": 0.5573,
+   "latestQuote": {
+    "ap": 19.45,
+    "as": 12,
+    "ax": "C",
+    "bp": 18.95,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 19.2,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030C00360000": {
+   "greeks": {
+    "delta": 0.5717,
+    "gamma": 0.0112,
+    "rho": 0.0,
+    "theta": -0.6241,
+    "vega": 0.2481
+   },
+   "impliedVolatility": 0.5533,
+   "latestQuote": {
+    "ap": 16.51,
+    "as": 12,
+    "ax": "C",
+    "bp": 16.08,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 16.29,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030C00365000": {
+   "greeks": {
+    "delta": 0.5147,
+    "gamma": 0.0115,
+    "rho": 0.0,
+    "theta": -0.6309,
+    "vega": 0.252
+   },
+   "impliedVolatility": 0.5507,
+   "latestQuote": {
+    "ap": 13.89,
+    "as": 12,
+    "ax": "C",
+    "bp": 13.52,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 13.7,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030C00370000": {
+   "greeks": {
+    "delta": 0.4586,
+    "gamma": 0.0113,
+    "rho": 0.0,
+    "theta": -0.6325,
+    "vega": 0.2509
+   },
+   "impliedVolatility": 0.5547,
+   "latestQuote": {
+    "ap": 11.72,
+    "as": 12,
+    "ax": "C",
+    "bp": 11.4,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 11.56,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030C00375000": {
+   "greeks": {
+    "delta": 0.4048,
+    "gamma": 0.011,
+    "rho": 0.0,
+    "theta": -0.6221,
+    "vega": 0.245
+   },
+   "impliedVolatility": 0.5587,
+   "latestQuote": {
+    "ap": 9.83,
+    "as": 12,
+    "ax": "C",
+    "bp": 9.56,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 9.69,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030C00380000": {
+   "greeks": {
+    "delta": 0.3541,
+    "gamma": 0.0105,
+    "rho": 0.0,
+    "theta": -0.6014,
+    "vega": 0.2352
+   },
+   "impliedVolatility": 0.5627,
+   "latestQuote": {
+    "ap": 8.2,
+    "as": 12,
+    "ax": "C",
+    "bp": 7.96,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 8.08,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030C00385000": {
+   "greeks": {
+    "delta": 0.3072,
+    "gamma": 0.0098,
+    "rho": 0.0,
+    "theta": -0.5722,
+    "vega": 0.2222
+   },
+   "impliedVolatility": 0.5667,
+   "latestQuote": {
+    "ap": 6.79,
+    "as": 12,
+    "ax": "C",
+    "bp": 6.59,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 6.69,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030C00390000": {
+   "greeks": {
+    "delta": 0.2644,
+    "gamma": 0.0091,
+    "rho": 0.0,
+    "theta": -0.5366,
+    "vega": 0.2069
+   },
+   "impliedVolatility": 0.5707,
+   "latestQuote": {
+    "ap": 5.6,
+    "as": 12,
+    "ax": "C",
+    "bp": 5.43,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 5.52,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030P00340000": {
+   "greeks": {
+    "delta": -0.2246,
+    "gamma": 0.0083,
+    "rho": 0.0,
+    "theta": -0.4902,
+    "vega": 0.1894
+   },
+   "impliedVolatility": 0.5693,
+   "latestQuote": {
+    "ap": 4.98,
+    "as": 12,
+    "ax": "C",
+    "bp": 4.82,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 4.9,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030P00345000": {
+   "greeks": {
+    "delta": -0.2701,
+    "gamma": 0.0093,
+    "rho": 0.0,
+    "theta": -0.5372,
+    "vega": 0.2091
+   },
+   "impliedVolatility": 0.5653,
+   "latestQuote": {
+    "ap": 6.31,
+    "as": 12,
+    "ax": "C",
+    "bp": 6.12,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 6.22,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030P00350000": {
+   "greeks": {
+    "delta": -0.3197,
+    "gamma": 0.0101,
+    "rho": 0.0,
+    "theta": -0.5766,
+    "vega": 0.226
+   },
+   "impliedVolatility": 0.5613,
+   "latestQuote": {
+    "ap": 7.89,
+    "as": 12,
+    "ax": "C",
+    "bp": 7.66,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 7.77,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030P00355000": {
+   "greeks": {
+    "delta": -0.3727,
+    "gamma": 0.0107,
+    "rho": 0.0,
+    "theta": -0.6062,
+    "vega": 0.2393
+   },
+   "impliedVolatility": 0.5573,
+   "latestQuote": {
+    "ap": 9.72,
+    "as": 12,
+    "ax": "C",
+    "bp": 9.45,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 9.59,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030P00360000": {
+   "greeks": {
+    "delta": -0.4283,
+    "gamma": 0.0112,
+    "rho": 0.0,
+    "theta": -0.6241,
+    "vega": 0.2481
+   },
+   "impliedVolatility": 0.5533,
+   "latestQuote": {
+    "ap": 11.84,
+    "as": 12,
+    "ax": "C",
+    "bp": 11.52,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 11.68,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030P00365000": {
+   "greeks": {
+    "delta": -0.4853,
+    "gamma": 0.0115,
+    "rho": 0.0,
+    "theta": -0.6309,
+    "vega": 0.252
+   },
+   "impliedVolatility": 0.5507,
+   "latestQuote": {
+    "ap": 14.27,
+    "as": 12,
+    "ax": "C",
+    "bp": 13.89,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 14.08,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030P00370000": {
+   "greeks": {
+    "delta": -0.5414,
+    "gamma": 0.0113,
+    "rho": 0.0,
+    "theta": -0.6325,
+    "vega": 0.2509
+   },
+   "impliedVolatility": 0.5547,
+   "latestQuote": {
+    "ap": 17.16,
+    "as": 12,
+    "ax": "C",
+    "bp": 16.71,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 16.94,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030P00375000": {
+   "greeks": {
+    "delta": -0.5952,
+    "gamma": 0.011,
+    "rho": 0.0,
+    "theta": -0.6221,
+    "vega": 0.245
+   },
+   "impliedVolatility": 0.5587,
+   "latestQuote": {
+    "ap": 20.32,
+    "as": 12,
+    "ax": "C",
+    "bp": 19.8,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 20.06,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030P00380000": {
+   "greeks": {
+    "delta": -0.6459,
+    "gamma": 0.0105,
+    "rho": 0.0,
+    "theta": -0.6014,
+    "vega": 0.2352
+   },
+   "impliedVolatility": 0.5627,
+   "latestQuote": {
+    "ap": 23.74,
+    "as": 12,
+    "ax": "C",
+    "bp": 23.14,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 23.44,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030P00385000": {
+   "greeks": {
+    "delta": -0.6928,
+    "gamma": 0.0098,
+    "rho": 0.0,
+    "theta": -0.5722,
+    "vega": 0.2222
+   },
+   "impliedVolatility": 0.5667,
+   "latestQuote": {
+    "ap": 27.4,
+    "as": 12,
+    "ax": "C",
+    "bp": 26.71,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 27.05,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261030P00390000": {
+   "greeks": {
+    "delta": -0.7356,
+    "gamma": 0.0091,
+    "rho": 0.0,
+    "theta": -0.5366,
+    "vega": 0.2069
+   },
+   "impliedVolatility": 0.5707,
+   "latestQuote": {
+    "ap": 31.26,
+    "as": 12,
+    "ax": "C",
+    "bp": 30.48,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 30.87,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120C00340000": {
+   "greeks": {
+    "delta": 0.6959,
+    "gamma": 0.0057,
+    "rho": 0.0,
+    "theta": -0.3356,
+    "vega": 0.3772
+   },
+   "impliedVolatility": 0.5693,
+   "latestQuote": {
+    "ap": 40.73,
+    "as": 12,
+    "ax": "C",
+    "bp": 36.12,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 38.42,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120C00345000": {
+   "greeks": {
+    "delta": 0.6656,
+    "gamma": 0.006,
+    "rho": 0.0,
+    "theta": -0.3468,
+    "vega": 0.3926
+   },
+   "impliedVolatility": 0.5653,
+   "latestQuote": {
+    "ap": 37.3,
+    "as": 12,
+    "ax": "C",
+    "bp": 33.08,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 35.19,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120C00350000": {
+   "greeks": {
+    "delta": 0.6343,
+    "gamma": 0.0062,
+    "rho": 0.0,
+    "theta": -0.3557,
+    "vega": 0.4056
+   },
+   "impliedVolatility": 0.5613,
+   "latestQuote": {
+    "ap": 34.03,
+    "as": 12,
+    "ax": "C",
+    "bp": 30.18,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 32.1,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120C00355000": {
+   "greeks": {
+    "delta": 0.602,
+    "gamma": 0.0064,
+    "rho": 0.0,
+    "theta": -0.3623,
+    "vega": 0.4161
+   },
+   "impliedVolatility": 0.5573,
+   "latestQuote": {
+    "ap": 30.93,
+    "as": 12,
+    "ax": "C",
+    "bp": 27.43,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 29.18,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120C00360000": {
+   "greeks": {
+    "delta": 0.569,
+    "gamma": 0.0066,
+    "rho": 0.0,
+    "theta": -0.3664,
+    "vega": 0.4237
+   },
+   "impliedVolatility": 0.5533,
+   "latestQuote": {
+    "ap": 28.0,
+    "as": 12,
+    "ax": "C",
+    "bp": 24.83,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 26.42,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120C00365000": {
+   "greeks": {
+    "delta": 0.5356,
+    "gamma": 0.0067,
+    "rho": 0.0,
+    "theta": -0.3687,
+    "vega": 0.4285
+   },
+   "impliedVolatility": 0.5507,
+   "latestQuote": {
+    "ap": 25.31,
+    "as": 12,
+    "ax": "C",
+    "bp": 22.44,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 23.88,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120C00370000": {
+   "greeks": {
+    "delta": 0.5028,
+    "gamma": 0.0067,
+    "rho": 0.0,
+    "theta": -0.3728,
+    "vega": 0.4302
+   },
+   "impliedVolatility": 0.5547,
+   "latestQuote": {
+    "ap": 23.09,
+    "as": 12,
+    "ax": "C",
+    "bp": 20.48,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 21.79,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120C00375000": {
+   "greeks": {
+    "delta": 0.4709,
+    "gamma": 0.0066,
+    "rho": 0.0,
+    "theta": -0.3745,
+    "vega": 0.429
+   },
+   "impliedVolatility": 0.5587,
+   "latestQuote": {
+    "ap": 21.05,
+    "as": 12,
+    "ax": "C",
+    "bp": 18.67,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 19.86,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120C00380000": {
+   "greeks": {
+    "delta": 0.44,
+    "gamma": 0.0065,
+    "rho": 0.0,
+    "theta": -0.3739,
+    "vega": 0.4253
+   },
+   "impliedVolatility": 0.5627,
+   "latestQuote": {
+    "ap": 19.17,
+    "as": 12,
+    "ax": "C",
+    "bp": 17.0,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 18.08,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120C00385000": {
+   "greeks": {
+    "delta": 0.4104,
+    "gamma": 0.0064,
+    "rho": 0.0,
+    "theta": -0.3712,
+    "vega": 0.4193
+   },
+   "impliedVolatility": 0.5667,
+   "latestQuote": {
+    "ap": 17.44,
+    "as": 12,
+    "ax": "C",
+    "bp": 15.47,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 16.45,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120C00390000": {
+   "greeks": {
+    "delta": 0.382,
+    "gamma": 0.0062,
+    "rho": 0.0,
+    "theta": -0.3667,
+    "vega": 0.4112
+   },
+   "impliedVolatility": 0.5707,
+   "latestQuote": {
+    "ap": 15.86,
+    "as": 12,
+    "ax": "C",
+    "bp": 14.06,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 14.96,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120P00340000": {
+   "greeks": {
+    "delta": -0.3041,
+    "gamma": 0.0057,
+    "rho": 0.0,
+    "theta": -0.3356,
+    "vega": 0.3772
+   },
+   "impliedVolatility": 0.5693,
+   "latestQuote": {
+    "ap": 13.84,
+    "as": 12,
+    "ax": "C",
+    "bp": 12.27,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 13.05,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120P00345000": {
+   "greeks": {
+    "delta": -0.3344,
+    "gamma": 0.006,
+    "rho": 0.0,
+    "theta": -0.3468,
+    "vega": 0.3926
+   },
+   "impliedVolatility": 0.5653,
+   "latestQuote": {
+    "ap": 15.69,
+    "as": 12,
+    "ax": "C",
+    "bp": 13.91,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 14.8,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120P00350000": {
+   "greeks": {
+    "delta": -0.3657,
+    "gamma": 0.0062,
+    "rho": 0.0,
+    "theta": -0.3557,
+    "vega": 0.4056
+   },
+   "impliedVolatility": 0.5613,
+   "latestQuote": {
+    "ap": 17.7,
+    "as": 12,
+    "ax": "C",
+    "bp": 15.7,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 16.7,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120P00355000": {
+   "greeks": {
+    "delta": -0.398,
+    "gamma": 0.0064,
+    "rho": 0.0,
+    "theta": -0.3623,
+    "vega": 0.4161
+   },
+   "impliedVolatility": 0.5573,
+   "latestQuote": {
+    "ap": 19.88,
+    "as": 12,
+    "ax": "C",
+    "bp": 17.63,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 18.76,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120P00360000": {
+   "greeks": {
+    "delta": -0.431,
+    "gamma": 0.0066,
+    "rho": 0.0,
+    "theta": -0.3664,
+    "vega": 0.4237
+   },
+   "impliedVolatility": 0.5533,
+   "latestQuote": {
+    "ap": 22.24,
+    "as": 12,
+    "ax": "C",
+    "bp": 19.72,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 20.98,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120P00365000": {
+   "greeks": {
+    "delta": -0.4644,
+    "gamma": 0.0067,
+    "rho": 0.0,
+    "theta": -0.3687,
+    "vega": 0.4285
+   },
+   "impliedVolatility": 0.5507,
+   "latestQuote": {
+    "ap": 24.82,
+    "as": 12,
+    "ax": "C",
+    "bp": 22.01,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 23.42,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120P00370000": {
+   "greeks": {
+    "delta": -0.4972,
+    "gamma": 0.0067,
+    "rho": 0.0,
+    "theta": -0.3728,
+    "vega": 0.4302
+   },
+   "impliedVolatility": 0.5547,
+   "latestQuote": {
+    "ap": 27.89,
+    "as": 12,
+    "ax": "C",
+    "bp": 24.73,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 26.31,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120P00375000": {
+   "greeks": {
+    "delta": -0.5291,
+    "gamma": 0.0066,
+    "rho": 0.0,
+    "theta": -0.3745,
+    "vega": 0.429
+   },
+   "impliedVolatility": 0.5587,
+   "latestQuote": {
+    "ap": 31.13,
+    "as": 12,
+    "ax": "C",
+    "bp": 27.6,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 29.37,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120P00380000": {
+   "greeks": {
+    "delta": -0.56,
+    "gamma": 0.0065,
+    "rho": 0.0,
+    "theta": -0.3739,
+    "vega": 0.4253
+   },
+   "impliedVolatility": 0.5627,
+   "latestQuote": {
+    "ap": 34.53,
+    "as": 12,
+    "ax": "C",
+    "bp": 30.62,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 32.57,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120P00385000": {
+   "greeks": {
+    "delta": -0.5896,
+    "gamma": 0.0064,
+    "rho": 0.0,
+    "theta": -0.3712,
+    "vega": 0.4193
+   },
+   "impliedVolatility": 0.5667,
+   "latestQuote": {
+    "ap": 38.08,
+    "as": 12,
+    "ax": "C",
+    "bp": 33.77,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 35.93,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  },
+  "TSLA261120P00390000": {
+   "greeks": {
+    "delta": -0.618,
+    "gamma": 0.0062,
+    "rho": 0.0,
+    "theta": -0.3667,
+    "vega": 0.4112
+   },
+   "impliedVolatility": 0.5707,
+   "latestQuote": {
+    "ap": 41.78,
+    "as": 12,
+    "ax": "C",
+    "bp": 37.05,
+    "bs": 9,
+    "bx": "N",
+    "c": " ",
+    "t": "2026-10-19T14:14:51.204563Z"
+   },
+   "latestTrade": {
+    "c": "I",
+    "p": 39.42,
+    "s": 1,
+    "t": "2026-10-19T14:13:02.118Z",
+    "x": "C"
+   }
+  }
+ }
+}
